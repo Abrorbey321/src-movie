@@ -1,8 +1,13 @@
 import { Star } from "lucide-react";
+import { Link } from "react-router-dom"; // 1. Linkni import qilamiz
 
 const MovieCard = ({ movie }) => {
   return (
-    <div className="group movie-card-glow rounded-xl overflow-hidden bg-card border border-border cursor-pointer">
+    /* 2. Eng tashqi 'div'ni 'Link'ga almashtiramiz va 'to' manzilini beramiz */
+    <Link 
+      to={`/movie/${movie.id}`} 
+      className="group movie-card-glow rounded-xl overflow-hidden bg-card border border-border cursor-pointer block no-underline"
+    >
       <div className="relative aspect-[2/3] overflow-hidden">
         <img
           src={movie.poster}
@@ -19,6 +24,7 @@ const MovieCard = ({ movie }) => {
           <p className="text-xs text-[hsl(0_0%_90%)] line-clamp-3">{movie.description}</p>
         </div>
       </div>
+      
       <div className="p-3 space-y-1">
         <h3 className="font-semibold text-sm text-card-foreground truncate">{movie.titleUz}</h3>
         <p className="text-xs text-muted-foreground">{movie.title} • {movie.year}</p>
@@ -30,7 +36,7 @@ const MovieCard = ({ movie }) => {
           ))}
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

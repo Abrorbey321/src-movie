@@ -1,4 +1,4 @@
-const movies = [
+export const movies = [
   {
     id: 1, title: "The Dark Knight", titleUz: "Qorong'u ritsar",
     year: 2008, rating: 9.0, genre: ["Action", "Drama"],
